@@ -1,0 +1,40 @@
+<nav>
+  <div class="left">
+    <div class="brand">
+
+      <a routerLink="/" routerLinkActive="active">
+        <h3>Pizzeria</h3>
+      </a>
+
+      <a routerLink="/">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAriZTyc3uRRbbYNdAPac8O0S3eA_LU9lVLQ&s"
+          alt="logo">
+      </a>
+
+    </div>
+    <div class="page">
+      <a routerLink="/orderPizza" routerLinkActive="active">Order Pizza</a>
+      <a routerLink="/buildPizza" routerLinkActive="active">Build Ur Pizza</a>
+    </div>
+
+  </div>
+  <div class="right">
+    <div class="cart">
+      <a routerLink="/checkOut">
+        <button> 
+          <img src="../assets/cart-svgrepo-com.svg" alt="cart"> Shopping Cart 
+          <span *ngIf="cs.cartPizzas.length>0">{{cs.cartPizzas.length}}</span>
+        </button>
+
+      </a>
+    </div>
+  </div>
+
+
+
+</nav>
+
+
+
+
+<router-outlet></router-outlet>

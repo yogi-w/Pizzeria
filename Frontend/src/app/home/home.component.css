@@ -1,0 +1,80 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.home {
+    margin: 20px auto;
+    width: 80%;
+    padding-bottom: 50px;
+}
+
+h2 {
+    text-align: center;
+    color: rgb(48, 16, 16);
+}
+
+.home p {
+    text-align: left;
+}
+
+
+.ingredients-container {
+    display: flex;
+    margin: 30px auto;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.image {
+    width: 40%;
+}
+
+.image img {
+    width: 70%;
+    height: auto;
+}
+
+.ingredients {
+    width: 60%;
+    margin: 30px auto;
+
+}
+
+.ingredients h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.chefs-container {
+    display: flex;
+    gap: 40px;
+    margin: 50px auto;
+    justify-content: space-between;
+}
+
+.chefs {
+    width: 50%;
+}
+
+.chefs-container image {
+    width: 50%;
+
+}
+
+.chefs h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.time {
+    display: flex;
+    justify-content: space-evenly;
+
+    align-items: center;
+    /* gap: 120px; */
+
+}
+
+.time img {
+    width: 30%;
+}

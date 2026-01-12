@@ -1,0 +1,79 @@
+<h1 class="empty" *ngIf="cs.cartPizzas.length === 0 && cs.cartIngredients.length === 0 && !orderPlaced">
+    
+    <img src="../assets/cart-svgrepo-com.svg" alt="cart">Cart is empty!
+</h1>
+
+<div class="check-out-container" *ngIf="cs.cartPizzas.length > 0 || cs.cartIngredients.length > 0">
+
+    <div class="left-cart" *ngIf="cs.cartPizzas.length > 0">
+        <h2>My Cart</h2>
+
+        <ul *ngFor="let pizza of cs.cartPizzas">
+            <li><img [src]="pizza.image" alt="image"></li>
+            <li>
+                <div class="veg-icon" *ngIf="pizza.type === 'veg'">
+                    <span></span>
+                </div>
+
+                <div class="nonveg-icon" *ngIf="pizza.type === 'nonveg'">
+                    <span></span>
+                </div>                
+            </li>
+            <li id="name">
+                <span id="pizza-name">{{pizza.name}}</span>
+                <span>{{pizza.price | currency:'INR'}}</span>
+
+            </li>
+            <li id="buttons"><button (click)="removeOne(pizza)">-</button> {{ pizza.quantity}} <button
+                    (click)="addOne(pizza)">+</button></li>
+
+            <li id="price">{{pizza.price * (pizza?.quantity ?? 1) | currency: 'INR'}}</li>
+            <li><button id="delete" (click)="deletePizza(pizza)">
+                <img src="assets/icons8-delete.svg" alt="delete">
+            </button></li>
+
+        </ul>
+        <h3>Sub Total : {{totalPizzaCost | currency: 'INR'}}</h3>
+
+    </div>
+
+    
+    <div class="main-right">
+
+        <div class="right-cart">
+            <h3>The total amount of</h3>
+            <ul>
+                <li>
+                    <p id="pizza">Pizza</p>
+                    <p>{{totalPizzaCost | currency: 'INR'}}</p>
+                </li>
+                <li>
+                    <div class="ing-container">
+                        <label for="ing">Ingredients</label>
+                        <select name="ing" id="ing" *ngIf="cs.cartIngredients.length>0">
+                            <option id="default" value=""></option>
+                            <option *ngFor="let i of cs.cartIngredients">
+                                {{i.tname}} &nbsp; &nbsp;{{i.price | currency:'INR'}}
+                            </option>
+                        </select>
+                    </div>
+                    
+                    <p>{{cs.totalCost| currency: 'INR'}}</p>
+                </li>
+            </ul>
+
+            <h4>Total: {{totalCost | currency:'INR'}}</h4>
+        </div>
+
+        <div class="cart-buttons">
+            <a routerLink="/thankYou"> 
+                <button id="pay" (click)="pay()">Pay</button>
+            </a>
+            <button id="clear" (click)="clear()">Clear</button>
+        </div>
+
+        
+
+    </div>
+
+</div>

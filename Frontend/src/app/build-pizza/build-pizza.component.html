@@ -1,0 +1,45 @@
+<div class="build-container">
+    <p class="heading">Pizzeria now gives you option to build your own pizza. Customise your pizza by choosing
+        ingredients from the list given below</p>
+
+
+    <table class="table table-bordered table-striped border-dark">
+        <tbody>
+            <tr *ngFor="let ing of ingredients">
+                <td class="image">
+                    <img [src]="ing.image" alt="ingredient">
+                </td>
+                <td class="pricing">{{ing.tname}}&nbsp; &nbsp; {{ing.price | currency: 'INR'}}</td>
+                <td>
+                    <input type="checkbox" 
+                    name="add" 
+                    [id]="ing.id" 
+                    (change)="ingredientChange(ing)"
+                    [(ngModel)]="ing.isSelected">&nbsp; <label id="add" [for]="ing.id">Add</label>
+                </td>
+            </tr>
+
+
+
+        </tbody>
+
+
+    </table>
+
+
+
+    <h5>Total Cost : {{cs.totalCost | currency:'INR'}}</h5>
+
+    <div class="btn">
+        <a routerLink="/checkOut">
+            <button checkOut>Build Ur Pizza</button>
+        </a>
+
+
+    </div>
+
+
+
+
+
+</div>

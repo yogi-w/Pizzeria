@@ -1,0 +1,54 @@
+<div class="order-container">
+    <div class="pizza-card" *ngFor="let pizza of pizzas">
+
+        <div class="left">
+            <h2 class="pizza-name">
+                {{ pizza.name }}
+            </h2>
+
+            <div class="veg-icon" *ngIf="pizza.type === 'veg'">
+                <span></span>
+            </div>
+
+            <div class="nonveg-icon" *ngIf="pizza.type === 'nonveg'">
+                <span></span>
+            </div>
+
+            <div class="price">
+                {{ pizza.price | currency: 'INR'}}
+            </div>
+        </div>
+
+        <div class="middle">
+            <p class="description">
+                {{ pizza.description }}
+            </p>
+
+            <p>
+                <b>Ingredients:</b>
+                <span *ngFor="let ing of pizza.ingredients; let last = last">
+                    {{ ing.iname }}<span *ngIf="!last">, </span>
+                </span>
+            </p>
+
+            <p>
+                <b>Toppings:</b>
+                <span *ngFor="let top of pizza.topping; let last = last">
+                    {{ top.tname }}<span *ngIf="!last">, </span>
+                </span>
+            </p>
+        </div>
+
+        <div class="right">
+            <img [src]="pizza.image" alt="Pizza" class="pizza-img" />
+
+            <button (click)="btnClick(pizza)" class="btn" [ngClass]="pizza.isAdded ? 'remove-btn' : 'add-btn'">
+                {{pizza.isAdded ? 'Remove' : 'Add to cart'}}
+            </button>
+        </div>
+
+    </div>
+
+
+
+</div>

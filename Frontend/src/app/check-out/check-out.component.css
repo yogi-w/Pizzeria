@@ -4,11 +4,13 @@
 
 .check-out-container {
   width: 80%;
+
   margin: 30px auto;
   display: flex;
   justify-content: space-evenly;
 
   padding: 20px;
+  min-height: 75vh;
 }
 
 .left-cart {
@@ -16,7 +18,8 @@
   padding: 20px 40px;
   border: 1px solid #ccc;
   border-radius: 10px;
-  height: auto;
+
+
 
 }
 
@@ -195,8 +198,7 @@
     margin: 20px auto;
     width: 80%;
     margin-top: 150px;
-
-
+    margin-bottom: 182px;
     font-size: 50px;
     background-color: rgb(240, 172, 13);
     color: black;
